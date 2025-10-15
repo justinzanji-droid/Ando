@@ -1,0 +1,308 @@
+@font-face {
+    font-family: Poppins;
+    src: url('assets/fonts/Poppins-Regular.ttf');
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Poppins, Arial, Helvetica, sans-serif;
+    font-weight: 100;
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background-color: black;
+}
+
+/* Background Overlay */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('assets/icons/brgybg.png') no-repeat center center fixed;
+    background-size: 100%;
+    background-position: center center; /* Ensures image is centered */
+    filter: brightness(60%) blur(0px); /* dim + blur */
+    z-index: 0; /* Lower z-index so it's behind the navbar */
+    pointer-events: none;
+}
+
+/* Navbar Styling */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%; /* Full width of the page */
+    display: flex;
+    justify-content: flex-end; /* Align items to the right */
+    align-items: center;
+    padding: 1.5% 0; /* Adjusted padding for better alignment */
+    background: rgba(0, 0, 0, 0); /* Slightly transparent background */
+    z-index: 9999; /* High z-index to ensure it's on top of everything */
+    gap: 0; /* No gap between navbar items */
+    transition: background 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(0, 0, 0, 0.85); /* Dark semi-transparent background */
+    backdrop-filter: blur(8px);      /* Optional: adds a subtle blur behind */
+    transition: background 0.3s ease;
+}
+
+
+.logo-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: .5% 0 0 10%;  /* Adjust padding for top and left */
+    z-index: 10000;  /* Ensure the logo is on top */
+}
+
+.logo-image {
+    width: 180px;  /* Adjust size as needed */
+    height: auto;
+    user-select: none;  /* Make the logo image non-interactive */
+}
+
+/* Navbar Items */
+.nav-item {
+    text-decoration: none;
+    color: white;
+    font-size: 16px;
+    text-shadow: 0px 1px 1vh #000000;
+    padding: 0 1vw; /* Padding to space out the items */
+    user-select: none; 
+}
+
+/* Separator Styling */
+.separator {
+    color: white;
+    font-size: 16px;
+    padding: 0 1vw; /* Space between the separator and the items */
+    user-select: none; 
+    text-shadow: 0px 1px 1vh #000000;
+}
+
+/* Align items to the right with a margin equal to the right margin of the content */
+.navbar .nav-item:last-child {
+    margin-right: 10%; /* Adjust this value to match the content margin */
+}
+
+.nav-item:hover {
+    font-weight: bold;
+}
+
+
+
+/* Content Styling */
+.content {
+    margin: 40% auto 10%;
+    width: 80%;
+    min-height: 800px;
+    max-height: 6000px;
+    overflow-y: auto;
+    border-radius: 30px;
+    background-color: rgba(255, 255, 255);
+    padding: 20px;
+    box-shadow: 0 0 3vh 5px rgba(0, 0, 0, 0.3);
+    position: relative;
+    z-index: 1; /* Ensure content stays below navbar */
+    pointer-events: auto;
+}
+
+
+.hotline-section {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+    margin: 50px auto 0;
+    padding: 30px;
+    font-family: Poppins, Arial, sans-serif;
+    color: #000;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    max-width: 1000px;
+    flex-wrap: wrap;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hotline-section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.2);
+}
+
+.hotline-icon {
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+.hotline-icon img {
+    width: 200px;
+    height: auto;
+    margin-top: 10px;
+    filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.3));
+    user-select: none;
+    pointer-events: none;
+    transition: transform 0.3s ease;
+}
+
+.hotline-section:hover .hotline-icon img {
+    transform: scale(1.1);
+}
+
+
+.hotline-list {
+    text-align: left;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.hotline-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    font-size: 16px;
+    border-bottom: 1px solid #ddd;
+    transition: background 0.3s ease, color 0.3s ease;
+    border-radius: 5px;
+}
+
+.hotline-item:hover, .map-image:hover {
+    background: #f0f0f0;
+    color: #005f73;
+    cursor: pointer;
+}
+
+.hotline-section p {
+    max-width: 600px;
+    font-size: 15px;
+    color: #222;
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+.map-image {
+    width: 90%;
+    display: block;
+    margin-right: auto;
+    margin-left: auto;
+    margin-bottom: 30px;
+    border-radius: 10px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #ddd;
+    transition: background 0.3s ease, color 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.MG {
+    margin-top: 40px;
+    color: #005f73;
+    text-align: center;
+}
+
+.NPS {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.section {
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+h2 {
+    margin-top: 40px;
+    color: #005f73;
+    text-align: center;
+}
+
+ul {
+    list-style: none;
+    padding-left: 50;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px 40px;
+}
+
+li {
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+}
+
+.pin {
+    width: 18px;
+    height: 24px;
+    margin-right: 10px;
+}
+
+
+.footer {
+    width: 100%;
+    background-color: #142C3F;
+    color: white;
+    text-align: center;
+    padding: 2vh 0;
+    position: relative;
+    bottom: 0;
+    font-size: 14px;
+    z-index: 1;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1vw;
+}
+
+.footer-image {
+    width: 170px;  /* Adjust size as needed */
+    height: auto;
+    pointer-events: none;
+    user-select: none; 
+}
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 40px;
+    right: 2vw;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease, transform 0.2s ease;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    cursor: pointer;
+}
+
+
+.scroll-to-top.visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 0.4s ease, hidden 0.4s ease, transform 0.2s ease;
+}
+
+.scroll-to-top img {
+    width: 50px;
+    height: 50px;
+    user-select: none;
+    pointer-events: none;
+}
+
+.scroll-to-top:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}
